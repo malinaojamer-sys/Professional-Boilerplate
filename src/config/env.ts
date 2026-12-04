@@ -38,4 +38,10 @@ export const config = {
         database: env.DB_DATABASE,
     },
     frontendUrl: env.FRONTEND_URL,
+
+     jwt: {
+       secret: env.JWT_SECRET,
+       expiresIn: env.JWT_EXPIRES_IN,
+   },
+
 };
