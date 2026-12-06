@@ -51,29 +51,26 @@ export class AuthService {
   isActive: true,
 },
        });
+if (!user) {
+   logger.warn('Login attempt with non-existent email', { email });
+   throw new UnauthorizedError('Invalid email or password');
+}
 
 
-       if (!user) {
-           logger.warn('Login attempt with non-existent email', { email });
-           throw new UnauthorizedError('Invalid email or password');
-       }
+// ADD THIS CHECK RIGHT AFTER:
+// Check if email is verified
+if (!user.isVerified) {
+   logger.warn('Login attempt for unverified account', { email });
+   throw new UnauthorizedError(
+       'Please verify your email address before logging in. Check your inbox for the verification link.'
+   );
+}
 
 
-       // 2. Check if user is active
-       if (!user.isActive) {
-           logger.warn('Login attempt for inactive account', { email });
-           throw new UnauthorizedError('Account is deactivated');
-       }
-
-
-       // 3. Compare passwords with bcrypt
-       const isPasswordValid = await bcrypt.compare(password, user.password);
-
-
-       if (!isPasswordValid) {
-           logger.warn('Login attempt with wrong password', { email });
-           throw new UnauthorizedError('Invalid email or password');
-       }
+// Continue with existing code...
+if (!user.isActive) {
+   // ...
+}
 
 
        // 4. Generate JWT token
