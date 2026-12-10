@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import Joi from 'joi';
-import { ValidationError } from '../utils/errors';
+import { ValidationError } from '../errors';
 
 type ValidationSource = 'body' | 'params' | 'query';
 

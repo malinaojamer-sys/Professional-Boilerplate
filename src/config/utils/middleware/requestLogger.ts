@@ -1,8 +1,8 @@
 import { Request, Response, NextFunction } from 'express';
-import { createLogger } from '../utils/logger';
+import { logger } from '../logger';
 import { v4 as uuidv4 } from 'uuid';
 
-const requestLogger = createLogger('HTTP');
+const requestLogger = logger.child({ context: 'HTTP' });
 
 export const requestLoggingMiddleware = (
     req: Request,

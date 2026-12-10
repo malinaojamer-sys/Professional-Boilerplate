@@ -6,11 +6,7 @@ import { EmailService } from './emailService';
 import { ConflictError } from '../config/utils/errors';
 import { logger } from '../config/utils/logger';
 
-
-
 const userRepository = AppDataSource.getRepository(User);
-
-
 interface RegisterInput {
    name: string;
    email: string;

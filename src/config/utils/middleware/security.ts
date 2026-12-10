@@ -1,7 +1,7 @@
 import helmet from 'helmet';
 import cors from 'cors';
 import rateLimit from 'express-rate-limit';
-import { config } from '../config/env';
+import { config } from '../../../config/env';
 
 export const helmetMiddleware = helmet({
     contentSecurityPolicy: config.isProd ? undefined : false,

@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
-import { AppError, ValidationError } from '../utils/errors';
-import { logger } from '../utils/logger';
+import { AppError, ValidationError } from '../errors';
+import { logger } from '../logger';
 
 export const errorHandler = (
     err: Error,
